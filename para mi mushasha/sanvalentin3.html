@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una Pregunta Importante</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    background: linear-gradient(-45deg, #0f3d2e, #145c43, #0b2f26, #1e7f5c);
+    background-size:400% 400%;
+    animation: gradientBG 18s ease infinite;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    color:white;
+    font-family:'Poppins', sans-serif;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    text-align:center;
+    max-width:900px;
+    padding:40px;
+}
+
+.question{
+    font-family:'Playfair Display', serif;
+    font-size:52px;
+    margin-bottom:20px;
+    text-shadow:0 0 20px rgba(0,255,170,0.5);
+}
+
+.description{
+    font-size:22px;
+    font-weight:300;
+    margin-bottom:50px;
+    opacity:0.9;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+}
+
+button{
+    padding:15px 35px;
+    font-size:18px;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    transition:0.4s ease;
+    font-family:'Poppins', sans-serif;
+}
+
+#yesBtn{
+    background:#00d084;
+    color:white;
+    box-shadow:0 0 20px rgba(0,255,170,0.7);
+}
+
+#yesBtn:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 30px rgba(0,255,170,1);
+}
+
+#noBtn{
+    background:#145c43;
+    color:white;
+    position:relative;
+}
+
+.music-btn{
+    position:absolute;
+    top:25px;
+    right:25px;
+    background:white;
+    color:#145c43;
+    padding:10px 20px;
+    border-radius:25px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.final-message{
+    font-family:'Playfair Display', serif;
+    font-size:56px;
+    text-align:center;
+    text-shadow:0 0 25px rgba(0,255,170,0.8);
+    animation:fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(0.8);}
+    to{opacity:1; transform:scale(1);}
+}
+
+#countdown{
+    font-size:100px;
+    font-family:'Playfair Display', serif;
+    animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.1);}
+    100%{transform:scale(1);}
+}
+
+canvas{
+    position:absolute;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<button class="music-btn" onclick="toggleMusic()">🎵 Activar nuestra canción</button>
+<audio id="bgMusic" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="heartsCanvas"></canvas>
+
+<div class="container">
+
+<div id="intro">
+    <h2 id="line1"></h2>
+    <h2 id="line2" style="margin-top:20px;"></h2>
+    <div id="countdown" style="display:none;"></div>
+</div>
+
+<div id="proposal" style="display:none;">
+    <div class="question">
+        ¿Puedo ser su San Valentín?
+    </div>
+
+    <div class="description">
+        Eres la persona que hace que mis días tengan sentido.
+        ¿Me haría el honor de acompañarle este 14 de febrero mushasha hermosa?
+    </div>
+
+    <div class="buttons">
+        <button id="yesBtn">Sí 💗</button>
+        <button id="noBtn">No </button>
+    </div>
+</div>
+
+<div id="final" style="display:none;">
+    <div class="final-message">
+        Ahora oficialmente soy su San Valentin 💗💗💗
+    </div>
+</div>
+
+</div>
+
+<script>
+
+// Música
+function toggleMusic(){
+    const music = document.getElementById("bgMusic");
+    music.paused ? music.play() : music.pause();
+}
+
+// Máquina escribir
+function typeWriter(element, text, speed){
+    let i=0;
+    function typing(){
+        if(i<text.length){
+            element.innerHTML+=text.charAt(i);
+            i++;
+            setTimeout(typing,speed);
+        }
+    }
+    typing();
+}
+
+const line1=document.getElementById("line1");
+const line2=document.getElementById("line2");
+const countdown=document.getElementById("countdown");
+const intro=document.getElementById("intro");
+const proposal=document.getElementById("proposal");
+
+typeWriter(line1,"He guardado esta pregunta por un tiempo...",50);
+
+setTimeout(()=>{
+    typeWriter(line2,"Porque no es cualquier pregunta...",50);
+},3500);
+
+setTimeout(()=>{
+    line1.style.display="none";
+    line2.style.display="none";
+    countdown.style.display="block";
+    startCountdown();
+},7000);
+
+function startCountdown(){
+    let count=5;
+    countdown.innerHTML=count;
+    const interval=setInterval(()=>{
+        count--;
+        countdown.innerHTML=count;
+        if(count===0){
+            clearInterval(interval);
+            intro.style.display="none";
+            proposal.style.display="block";
+        }
+    },1000);
+}
+
+// Botón No huye
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+    const x=Math.floor(Math.random()*300)-150;
+    const y=Math.floor(Math.random()*200)-100;
+    noBtn.style.transform=`translate(${x}px,${y}px)`;
+});
+
+// Botón Sí
+const yesBtn=document.getElementById("yesBtn");
+const final=document.getElementById("final");
+
+yesBtn.addEventListener("click",()=>{
+    proposal.style.display="none";
+    final.style.display="block";
+    startHearts();
+});
+
+// Corazones animados
+const canvas=document.getElementById("heartsCanvas");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let hearts=[];
+
+function startHearts(){
+    for(let i=0;i<150;i++){
+        hearts.push({
+            x:Math.random()*canvas.width,
+            y:Math.random()*canvas.height,
+            size:Math.random()*15+10,
+            speed:Math.random()*2+1
+        });
+    }
+    animateHearts();
+}
+
+function drawHeart(x,y,size){
+    ctx.fillStyle="rgba(0,255,170,0.8)";
+    ctx.beginPath();
+    ctx.moveTo(x,y);
+    ctx.bezierCurveTo(x-size,y-size,x-2*size,y+size,x,y+2*size);
+    ctx.bezierCurveTo(x+2*size,y+size,x+size,y-size,x,y);
+    ctx.fill();
+}
+
+function animateHearts(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    hearts.forEach(h=>{
+        drawHeart(h.x,h.y,h.size/4);
+        h.y+=h.speed;
+        if(h.y>canvas.height){
+            h.y=-10;
+        }
+    });
+    requestAnimationFrame(animateHearts);
+}
+
+</script>
+
+</body>
+</html>
