@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Mushasha</title>
+
+<style>
+
+/* ================= BASE ================= */
+
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(to bottom,#f5fff7,#e6fff0);
+    color:#2e4e3f;
+    text-align:center;
+}
+
+section{
+    padding:100px 20px;
+}
+
+h1{
+    font-size:65px;
+    color:#2e7d5b;
+}
+
+h2{
+    margin-bottom:40px;
+    color:#2e7d5b;
+}
+
+/* ================= CARRUSEL ================= */
+
+.carousel-container{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.carousel{
+    position:relative;
+    width:800px;
+    max-width:95%;
+    overflow:hidden;
+    border-radius:20px;
+}
+
+.carousel-track{
+    display:flex;
+    transition:transform 0.8s ease-in-out;
+}
+
+.carousel img{
+    width:800px;
+    height:500px;
+    object-fit:cover;
+}
+
+.prev,.next{
+    position:absolute;
+    top:45%;
+    background:#3aa76d;
+    color:white;
+    border:none;
+    font-size:25px;
+    cursor:pointer;
+    padding:8px 14px;
+    border-radius:50%;
+}
+
+.prev{ left:10px; }
+.next{ right:10px; }
+
+.carousel-description{
+    margin-top:25px;
+    max-width:800px;
+    line-height:1.6;
+}
+
+/* ================= POLAROID ================= */
+
+.polaroid-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:40px;
+}
+
+.polaroid{
+    background:white;
+    padding:15px;
+    width:320px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    transform:rotate(-3deg);
+    transition:0.4s;
+    cursor:pointer;
+}
+
+.polaroid:nth-child(even){
+    transform:rotate(3deg);
+}
+
+.polaroid:hover{
+    transform:scale(1.08) rotate(0deg);
+    z-index:2;
+}
+
+.polaroid img{
+    width:100%;
+    height:350px;
+    object-fit:cover;
+}
+
+.polaroid p{
+    margin-top:10px;
+    font-style:italic;
+}
+
+/* ================= TARJETAS FLIP ================= */
+
+.flip-container{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+.flip-card{
+    background:transparent;
+    width:250px;
+    height:180px;
+    perspective:1000px;
+}
+
+.flip-inner{
+    position:relative;
+    width:100%;
+    height:100%;
+    transition:transform 0.8s;
+    transform-style:preserve-3d;
+}
+
+.flip-card:hover .flip-inner{
+    transform:rotateY(180deg);
+}
+
+.flip-front,.flip-back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    backface-visibility:hidden;
+    border-radius:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+}
+
+.flip-front{
+    background:#3aa76d;
+    color:white;
+}
+
+.flip-back{
+    background:white;
+    color:#2e4e3f;
+    transform:rotateY(180deg);
+}
+
+/* ================= MODAL ================= */
+
+.modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    backdrop-filter:blur(6px);
+}
+
+.modal-content{
+    background:white;
+    padding:30px;
+    width:500px;
+    max-width:90%;
+    border-radius:20px;
+    animation:fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(0.8);}
+    to{opacity:1; transform:scale(1);}
+}
+
+.modal-content img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.close-btn{
+    margin-top:15px;
+    background:#3aa76d;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+/* ================= BOTÓN FINAL ================= */
+
+.btn-final{
+    display:inline-block;
+    padding:18px 35px;
+    background:#2e7d5b;
+    color:white;
+    text-decoration:none;
+    border-radius:30px;
+    font-size:20px;
+    transition:0.3s;
+}
+
+.btn-final:hover{
+    background:#1f5c42;
+}
+
+</style>
+</head>
+
+<body>
+
+<section>
+    <h1>MI MUSHASHA 💗💞</h1>
+    <p>Aquí comienza una historia para los dos, nuestra historia mi mushasha hermosa ✨
+🍄</p>
+</section>
+
+<!-- NUESTRA HISTORIA -->
+<section class="carousel-container">
+    <h2>Nuestra Historia</h2>
+    <div class="carousel" id="carousel1">
+        <button class="prev">‹</button>
+        <div class="carousel-track">
+            <img src="mi nena50.jpeg">
+            <img src="mi nena51.jpeg">
+            <img src="mi nena52.jpeg">
+            <img src="mi nena53.jpeg">
+            <img src="mi nena54.jpeg">
+            <img src="mi nena55.jpeg">
+            <img src="mi nena56.jpeg">
+            <img src="mi nena57.jpeg">
+            <img src="mi nena58.jpeg">
+            <img src="mi nena59.jpeg">
+            <img src="mi nena60.jpeg">
+            <img src="mi nena61.jpeg">
+            <img src="mi nena62.jpeg">
+            <img src="mi nena63.jpeg">
+            <img src="mi nena64.jpeg">
+            <img src="mi nena65.jpeg">
+            <img src="mi nena66.jpeg">
+            <img src="mi nena67.jpeg">
+            <img src="mi nena68.jpeg">
+            <img src="mi nena69.jpeg">
+            <img src="mi nena70.jpeg">
+        </div>
+        <button class="next">›</button>
+    </div>
+
+    <p class="carousel-description">
+        Sabia que en aquella ocasión que la vi sentada hablando por telefono quede completamente enamorado, senti algo en un usted, desde ese momento hasta hoy y siempre la amare mucho🫶🏻🌻, cada dia nuevo lo espero con ansias para poder compartir momentos a su lado, es una mushasha muy hermosa, bonita, perfecta en todo su esplendor y asi podria decirle muchas cosas que no tendria ni fin, dejeme decirle que siempre estare con usted a su lado 🌷, yo me pongo mucho mas contento cuando la veo muy feliz jskjskjskjskjskjsk 💫, la amo mucho mi mushasha bonita, es y sera mi libro favorito 🦋📖, te amo, te quiero mi solecito bello, siempre debe de brillar mi amor hermoso ☀️💗✨
+    </p>
+</section>
+
+<!-- MOMENTOS JUNTOS -->
+<section>
+    <h2>Momentos Juntos</h2>
+    <div class="polaroid-container">
+        <div class="polaroid" onclick="openModal('mi nena2.jpeg','Aun recuerdo aquella vez que nos llevo a conocer parte de sus terrenos y luego nos llevo a los 3 chorros.')">
+            <img src="mi nena2.jpeg">
+            <p>Nuestra primera aventura</p>
+        </div>
+
+        <div class="polaroid" onclick="openModal('mi nena3.jpeg','Aquel dia fuimos hacer un pago y luego nos fuimos al barrio chino jsjsjsjs.')">
+            <img src="mi nena3.jpeg">
+            <p>Un dia juntos</p>
+        </div>
+
+        <div class="polaroid" onclick="openModal('mi nena4.jpeg','Aqui era un lunes, un dia antes nos dijimos que nos gutabamos jskjskjsk.')">
+            <img src="mi nena4.jpeg">
+            <p>Siempre felices</p>
+        </div>
+
+        <div class="polaroid" onclick="openModal('mi nena5.jpeg','Ese dia nunca lo olvidare, las palabras me sobran para explicarle todo lo que empeze a sentir desde aquella ocasion, la amo mucho.')">
+            <img src="mi nena5.jpeg">
+            <p><u>Un recuerdo innolvidable</u></p>
+        </div>
+
+        <div class="polaroid" onclick="openModal('mi nena6.jpeg','Fue nuestra primera reunion jsjsjsj, nos explicaron sobre la carrera.')">
+            <img src="mi nena6.jpeg">
+            <p>Nuestra primera reunion</p>
+        </div>
+
+        <div class="polaroid" onclick="openModal('mi nena7.jpeg','Fuimos a su cafeteria y surgio un hermoso beso capturado en el momento perfecto.')">
+            <img src="mi nena7.jpeg">
+            <p>Un beso apasionado</p>
+        </div>
+
+        <div class="polaroid" onclick="openModal('mi nena8.jpeg','Nuestra primera salida a Catemaco jsjsjsjs, el carro nos dejo muy lejos.')">
+            <img src="mi nena8.jpeg">
+            <p>Un beso apasionado pero en un lugar nuevo</p>
+        </div>
+
+        <div class="polaroid" onclick="openModal('mi nena9.jpeg','Era la semana del informatico y tuvimos nuestra primer conferencia :).')">
+            <img src="mi nena9.jpeg">
+            <p>Primera conferencia</p>
+        </div>
+
+        <div class="polaroid" onclick="openModal('mi nena10.jpeg','Aquí bajamos a la comparsa, hubieron muchas cosas ese dia.')">
+            <img src="mi nena10.jpeg">
+            <p>Como no olvidar este dia</p>
+        </div>
+
+        <div class="polaroid" onclick="openModal('mi nena1.jpeg','Aqui por segunda ocasion fuimos a unidad deportiva solos y no las pasamos increible.')">
+            <img src="mi nena1.jpeg">
+            <p>Unidad deportiva</p>
+        </div>
+    </div>
+</section>
+
+<!-- LUGARES -->
+<section>
+    <h2>Lugares Donde Hemos Estado</h2>
+    <div class="polaroid-container">
+        <div class="polaroid" onclick="openModal('mi nena11.jpeg','Que hermoso lugar, unos de los primeros que me mostro.')">
+            <img src="mi nena11.jpeg">
+            <p>Los 3 chorros</p>
+        </div>
+
+        <div class="polaroid" onclick="openModal('mi nena12.jpeg','Nuestra primer venida a santiago mi humilde pueblito.')">
+            <img src="mi nena12.jpeg">
+            <p>Santiaguito</p>
+        </div>
+
+        <div class="polaroid" onclick="openModal('mi nena13.jpeg','Nuestro primer viaje a catemaco, me gusta mucho mushasha.')">
+            <img src="mi nena13.jpeg">
+            <p>Catemaco</p>
+        </div>
+
+        <div class="polaroid" onclick="openModal('mi nena14.jpeg','Nos fuimos al barrio chino, eramos rebeldes jsjsjsj.')">
+            <img src="mi nena14.jpeg">
+            <p>San Andres</p>
+        </div>
+
+        <div class="polaroid" onclick="openModal('mi nena15.jpeg','Nuevamente en santiaguito pero solos, solo usted y yo.')">
+            <img src="mi nena15.jpeg">
+            <p>Santiaguito</p>
+        </div>
+
+        <div class="polaroid" onclick="openModal('mi nena16.jpeg','Fuimos a su poderoso cafe moreno a degustar unos besitos jsjsjsj.')">
+            <img src="mi nena16.jpeg">
+            <p>En su poderosisima cafeteria</p>
+        </div>
+
+        <div class="polaroid" onclick="openModal('mi nena17.jpeg','Nuevamente en san andres pero esta vez en el centro deportivo disfrutando de todo lo que haciamos .')">
+            <img src="mi nena17.jpeg">
+            <p>San Andres</p>
+        </div>
+
+        <div class="polaroid" onclick="openModal('mi nena18.jpeg','Jskjskjskjsk que hermosa foto.')">
+            <img src="mi nena18.jpeg">
+            <p>Santiaguito</p>
+        </div>
+    </div>
+</section>
+
+<!-- PEQUEÑAS HISTORIAS -->
+<section>
+    <h2>Pequeñas Historias</h2>
+    <div class="polaroid-container">
+        <div class="polaroid">
+            <img src="mi nena19.jpeg">
+            <p>Su pancita, jskjskjskjskjskjsk estaba muy inflamada.</p>
+        </div>
+
+        <div class="polaroid">
+            <img src="mi nena20.jpeg">
+            <p>Que radiante se miraba mi solecito.</p>
+        </div>
+
+        <div class="polaroid">
+            <img src="mi nena21.jpeg">
+            <p>Estudiando antes de su examen.</p>
+        </div>
+
+        <div class="polaroid">
+            <img src="mi nena22.jpeg">
+            <p>Un pequeño logro para ambos, no solo para mi.</p>
+        </div>
+
+        <div class="polaroid">
+            <img src="mi nena23.jpeg">
+            <p>jskjskjsk mushasha se acuerda de este dia, como no olvidarlo, la amo.</p>
+        </div>
+
+        <div class="polaroid">
+            <img src="mi nena24.jpeg">
+            <p>Nuestra primera sesion de uñas juntos.</p>
+        </div>
+
+        <div class="polaroid">
+            <img src="mi nena25.jpeg">
+            <p>El pollo aparentaba estar bueno pero no JAJAJAJA.</p>
+        </div>
+
+        <div class="polaroid">
+            <img src="mi nena26.jpeg">
+            <p>Hasta distraida se ve hermosa.</p>
+        </div>
+
+        <div class="polaroid">
+            <img src="mi nena27.jpeg">
+            <p>Aqui usted se me habia enojado, jsjsjsj.</p>
+        </div>
+
+        <div class="polaroid">
+            <img src="mi nena28.jpeg">
+            <p>Un mushasho lloron y tonto.</p>
+        </div>
+
+        <div class="polaroid">
+            <img src="mi nena29.jpeg">
+            <p>Simplemente mi mushasha. 💗</p>
+        </div>
+    </div>
+</section>
+
+<!-- 5 COSAS -->
+<section>
+    <h2>Cosas Que Amo De Ti 💗</h2>
+    <div class="flip-container">
+
+        <div class="flip-card">
+            <div class="flip-inner">
+                <div class="flip-front">Tu sonrisa</div>
+                <div class="flip-back">Ilumina incluso mis días más grises.</div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-inner">
+                <div class="flip-front">Tu ternura</div>
+                <div class="flip-back">Haces que todo se sienta en casa.</div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-inner">
+                <div class="flip-front">Tu mirada</div>
+                <div class="flip-back">Me transmite paz y amor.</div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-inner">
+                <div class="flip-front">Amo cómo iluminas los lugares sin darte cuenta</div>
+                <div class="flip-back">Su energía cambia el ambiente y hace que lo simple se vuelva especial.</div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-inner">
+                <div class="flip-front">Su hermosa mirada</div>
+                <div class="flip-back">Con tan solor ver sus hermosos ojos ya no tengo la necesidad de ver las estrellas.</div>
+            </div>
+        </div>
+
+       
+
+    </div>
+</section>
+
+<!-- MÁS RECUERDOS -->
+<section class="carousel-container">
+    <h2>Más Recuerdos</h2>
+    <div class="carousel" id="carousel2">
+        <button class="prev">‹</button>
+        <div class="carousel-track">
+           <img src="mi nena30.jpeg">
+           <img src="mi nena31.jpeg">
+           <img src="mi nena32.jpeg">
+           <img src="mi nena33.jpeg">
+           <img src="mi nena34.jpeg">
+           <img src="mi nena35.jpeg">
+           <img src="mi nena36.jpeg">
+           <img src="mi nena37.jpeg">
+           <img src="mi nena38.jpeg">
+           <img src="mi nena39.jpeg">
+           <img src="mi nena40.jpeg">
+           <img src="mi nena41.jpeg">
+           <img src="mi nena42.jpeg">
+           <img src="mi nena43.jpeg">
+           <img src="mi nena44.jpeg">
+           <img src="mi nena45.jpeg">
+           <img src="mi nena46.jpeg">
+           <img src="mi nena47.jpeg">
+           <img src="mi nena48.jpeg">
+           <img src="mi nena49.jpeg">
+        </div>
+        <button class="next">›</button>
+    </div>
+
+    <p class="carousel-description">
+        Cada recuerdo a su lado se convierte en un tesoro que guardare siempre conmigo.
+    </p>
+</section>
+
+<section>
+    <h2>Tengo algo que preguntarle mushasha...</h2>
+    <a href="sanvalentin3.html" class="btn-final">
+        Haz clic aquí Mushasha 💗
+    </a>
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <img id="modalImg">
+        <p id="modalText"></p>
+        <button class="close-btn" onclick="closeModal()">Cerrar</button>
+    </div>
+</div>
+
+<script>
+
+function setupCarousel(carouselId){
+    const carousel=document.getElementById(carouselId);
+    const track=carousel.querySelector(".carousel-track");
+    const images=carousel.querySelectorAll("img");
+    const prevBtn=carousel.querySelector(".prev");
+    const nextBtn=carousel.querySelector(".next");
+
+    let index=0;
+
+    function update(){
+        track.style.transform=`translateX(-${index*800}px)`;
+    }
+
+    function autoSlide(){
+        index=(index+1)%images.length;
+        update();
+    }
+
+    let interval=setInterval(autoSlide,3000);
+
+    carousel.addEventListener("mouseenter",()=>clearInterval(interval));
+    carousel.addEventListener("mouseleave",()=>interval=setInterval(autoSlide,3000));
+
+    nextBtn.onclick=()=>{index=(index+1)%images.length;update();}
+    prevBtn.onclick=()=>{index=(index-1+images.length)%images.length;update();}
+}
+
+setupCarousel("carousel1");
+setupCarousel("carousel2");
+
+function openModal(img,text){
+    document.getElementById("modalImg").src=img;
+    document.getElementById("modalText").innerText=text;
+    document.getElementById("modal").style.display="flex";
+}
+
+function closeModal(){
+    document.getElementById("modal").style.display="none";
+}
+
+window.onclick=function(e){
+    if(e.target==document.getElementById("modal")){
+        closeModal();
+    }
+}
+
+</script>
+
+</body>
+</html>
